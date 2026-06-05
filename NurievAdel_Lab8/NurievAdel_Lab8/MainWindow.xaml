@@ -1,0 +1,192 @@
+﻿<Window x:Class="NurievAdel_Lab8.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NurievAdel_Lab8"
+        mc:Ignorable="d"
+        Title="Командная строка" Height="550" Width="900"
+        Background="Black"
+        BorderBrush="Black"
+        Icon="C:\Users\KZN\Desktop\OAiP\Lab\8_lab\command.png">
+
+    <Window.Resources>
+        <Style x:Key="GreenScrollBarStyle" TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="16"/>
+            <Setter Property="MinHeight" Value="50"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid Background="Transparent">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <RepeatButton Grid.Row="0"
+                                      Name="PART_LineUpButton"
+                                      Background="Transparent"
+                                      BorderBrush="Transparent"
+                                      BorderThickness="0"
+                                      Height="16">
+                                <RepeatButton.Content>
+                                    <TextBlock Text="▲" 
+                                           Foreground="#149414" 
+                                           FontSize="10"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                                </RepeatButton.Content>
+                            </RepeatButton>
+                            <Track Grid.Row="1" 
+                               Name="PART_Track"
+                               IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="#149414"
+                                                    BorderBrush="#3CB371"
+                                                    BorderThickness="1"
+                                                    CornerRadius="2"
+                                                    Margin="1,2"
+                                                    Width="12"
+                                                    HorizontalAlignment="Center"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                            <RepeatButton Grid.Row="2"
+                                      Name="PART_LineDownButton"
+                                      Background="Transparent"
+                                      BorderBrush="Transparent"
+                                      BorderThickness="0"
+                                      Height="16">
+                                <RepeatButton.Content>
+                                    <TextBlock Text="▼" 
+                                           Foreground="#149414" 
+                                           FontSize="10"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                                </RepeatButton.Content>
+                            </RepeatButton>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Orientation" Value="Vertical">
+                                <Setter TargetName="PART_LineUpButton" Property="Command" Value="ScrollBar.LineUpCommand"/>
+                                <Setter TargetName="PART_LineDownButton" Property="Command" Value="ScrollBar.LineDownCommand"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBox Grid.Row="0"
+                 x:Name="CommandBox"
+                 MinHeight="32"
+                 Background="Black"
+                 BorderBrush="#292929"
+                 BorderThickness="3"
+                 Margin="2"
+                 FontSize="18"
+                 Foreground="#149414"
+                 FontWeight="UltraLight"
+                 Padding="2"
+                 VerticalAlignment="Center"
+                 VerticalContentAlignment="Center"
+                 TextWrapping="Wrap"
+                 KeyDown="CommandBox_KeyDown"
+                 Cursor="IBeam">
+            <TextBox.Template>
+                <ControlTemplate TargetType="TextBox">
+                    <Border Name="border"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="PART_ContentHost" 
+                              Margin="{TemplateBinding Padding}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                    </Border>
+                </ControlTemplate>
+            </TextBox.Template>
+        </TextBox>
+
+        <ListBox Grid.Row="1"
+                 x:Name="NotificationListBox"
+                 Background="Black"
+                 BorderBrush="#292929"
+                 BorderThickness="3"
+                 Margin="2"
+                 FontSize="12"
+                 Foreground="#149414"
+                 FontWeight="UltraBold"
+                 Padding="2"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.Resources>
+                <Style TargetType="ScrollBar" BasedOn="{StaticResource GreenScrollBarStyle}"/>
+            </ListBox.Resources>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Focusable" Value="False"/>
+                    <Setter Property="IsHitTestVisible" Value="False"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" 
+                               TextWrapping="Wrap" 
+                               Foreground="#149414"
+                               FontSize="12"
+                               FontWeight="UltraBold"
+                               Margin="2"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <ListBox Grid.Row="2"
+                 x:Name="HistoryListBox"
+                 Background="Black"
+                 BorderBrush="#292929"
+                 BorderThickness="3"
+                 Margin="2"
+                 FontSize="13"
+                 Foreground="#149414"
+                 FontWeight="UltraLight"
+                 Padding="2"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+            <ListBox.Resources>
+                <Style TargetType="ScrollBar" BasedOn="{StaticResource GreenScrollBarStyle}"/>
+            </ListBox.Resources>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Focusable" Value="False"/>
+                    <Setter Property="IsHitTestVisible" Value="False"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" 
+                               TextWrapping="Wrap" 
+                               Foreground="#149414"
+                               FontSize="13"
+                               FontWeight="UltraLight"
+                               Margin="2"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
